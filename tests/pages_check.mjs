@@ -1,0 +1,26 @@
+import { chromium } from 'playwright';
+const url = process.argv[2] || 'https://alimdkax2-droid.github.io/signal-07-the-lumen-mystery/';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const errors = [];
+const failed = [];
+page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+page.on('console', (m) => {
+  if (m.type() === 'error') errors.push(m.text());
+});
+page.on('requestfailed', (r) => failed.push(`${r.url()} :: ${r.failure()?.errorText}`));
+await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
+await page.waitForFunction(() => !!window.SIGNAL07?.game, null, { timeout: 20000 });
+await page.waitForTimeout(2200);
+await page.screenshot({ path: 'tmp/pages_title.png' });
+const boot = await page.evaluate(() => document.getElementById('boot-screen')?.className);
+await page.keyboard.press('Enter');
+await page.waitForTimeout(2200);
+const state = await page.evaluate(() => window.SIGNAL07?.getState?.() || null);
+await page.screenshot({ path: 'tmp/pages_game.png' });
+console.log('url:', url);
+console.log('boot:', boot);
+console.log('state:', JSON.stringify(state));
+console.log('errors:', errors.length ? errors.slice(0, 8) : 'none');
+console.log('failed requests:', failed.length ? failed.slice(0, 8) : 'none');
+await browser.close();

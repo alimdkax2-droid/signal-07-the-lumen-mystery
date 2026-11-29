@@ -21,5 +21,10 @@
   "devDependencies": {
     "playwright": "1.65.1",
     "vite": "^7.1.0"
+  },
+  "homepage": "https://alimdkax2-droid.github.io/signal-07-the-lumen-mystery/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alimdkax2-droid/signal-07-the-lumen-mystery.git"
   }
 }

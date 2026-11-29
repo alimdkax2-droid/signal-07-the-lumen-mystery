@@ -7,6 +7,8 @@
 
 The game is built to be *played*: explore six connected rooms, manipulate live signal traces, investigate objects, collect records, and choose how the investigation ends.
 
+**Play online:** https://alimdkax2-droid.github.io/signal-07-the-lumen-mystery/
+
 ![Title screen](docs/screenshots/title.png)
 
 ---

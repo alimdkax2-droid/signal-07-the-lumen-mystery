@@ -54,26 +54,27 @@ export class TitleScene extends Phaser.Scene {
       alpha: 0.95,
     });
 
-    panel(this, 24, 132, 220, 122, { depth: 8, alpha: 0.88 });
+    panel(this, 24, 130, 220, 134, { depth: 8, alpha: 0.88 });
     this.menu = [
       { id: 'new', label: 'NEW INVESTIGATION', enabled: true },
-      {
-        id: 'continue',
-        label: 'CONTINUE ARCHIVE',
-        enabled: this.hasSave,
-        note: this.hasSave && this.saveData ? `M${this.saveData.mission} · ${MISSIONS[this.saveData.mission]?.title || ''}` : 'NO ARCHIVE FOUND',
-      },
+      { id: 'continue', label: 'CONTINUE ARCHIVE', enabled: this.hasSave },
       { id: 'settings', label: 'SETTINGS', enabled: true },
       { id: 'controls', label: 'CONTROLS', enabled: true },
       { id: 'credits', label: 'CREDITS', enabled: true },
     ];
+    const saveMission = this.hasSave && this.saveData ? `ARCHIVE: M${this.saveData.mission} · ${MISSIONS[this.saveData.mission]?.title || ''}` : 'NO ARCHIVE · START A NEW INVESTIGATION';
+    this.menuNote = label(this, 36, 244, saveMission, {
+      size: 6,
+      color: this.hasSave ? UI.cyanDim : '#5a6f80',
+      depth: 11,
+    });
     this.menuTexts = [];
     this.menuCaret = this.add
       .text(30, 0, '>', { fontFamily: FONT_UI, fontSize: '10px', color: UI.amber })
       .setDepth(12);
     this.menuItems = [];
     this.menu.forEach((item, i) => {
-      const y = 143 + i * 22;
+      const y = 142 + i * 21;
       const t = label(this, 44, y, item.label, {
         size: 10,
         color: item.enabled ? UI.text : '#4a5a6a',
@@ -90,15 +91,7 @@ export class TitleScene extends Phaser.Scene {
         this.menuIndex = i;
         this.activateMenu();
       });
-      const note = item.note
-        ? label(this, 44, y + 10, item.note, {
-            size: 6,
-            family: FONT_BODY,
-            color: item.enabled ? UI.cyanDim : '#41505f',
-            depth: 11,
-          })
-        : null;
-      this.menuTexts.push({ t, note, item });
+      this.menuTexts.push({ t, item });
       this.menuItems.push(t);
     });
 
@@ -124,7 +117,7 @@ export class TitleScene extends Phaser.Scene {
       origin: [1, 0],
     });
 
-    this.soundPrompt = label(this, 256, 264, 'CLICK OR PRESS ANY KEY TO ENABLE SOUND', {
+    this.soundPrompt = label(this, 256, 268, 'CLICK OR PRESS ANY KEY TO ENABLE SOUND', {
       size: 6,
       color: UI.cyan,
       origin: [0.5, 0],
@@ -173,10 +166,9 @@ export class TitleScene extends Phaser.Scene {
   }
 
   renderMenu() {
-    this.menuTexts.forEach(({ t, note, item }, i) => {
+    this.menuTexts.forEach(({ t, item }, i) => {
       const selected = i === this.menuIndex;
       t.setColor(item.enabled ? (selected ? UI.amber : UI.text) : '#4a5a6a');
-      if (note) note.setColor(item.enabled ? (selected ? UI.cyan : UI.cyanDim) : '#41505f');
       if (selected) {
         this.menuCaret.y = t.y;
         this.menuCaret.setVisible(true);
