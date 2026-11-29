@@ -1,0 +1,25 @@
+{
+  "name": "signal-07-the-lumen-mystery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SIGNAL 07: THE LUMEN MYSTERY - a pixel-art science-fiction mystery adventure.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "assets": "node tools/generate_assets.mjs",
+    "test": "node tests/playthrough.mjs",
+    "test:extras": "node tests/extras.mjs",
+    "test:visual": "node tests/visual.mjs",
+    "test:smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "vite": "^7.1.0"
+  }
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="description" content="SIGNAL 07: THE LUMEN MYSTERY — a pixel-art science-fiction mystery adventure. Explore Station 07, restore damaged biological signals and uncover the truth behind THE SILENCE." />
+    <title>SIGNAL 07: THE LUMEN MYSTERY</title>
+    <link rel="icon" type="image/png" href="./assets/ui/favicon.png" />
+    <style>
+      @font-face {
+        font-family: 'Silkscreen';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url('./assets/fonts/silkscreen-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Silkscreen';
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url('./assets/fonts/silkscreen-700.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Pixelify Sans';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url('./assets/fonts/pixelify-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Pixelify Sans';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url('./assets/fonts/pixelify-500.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Pixelify Sans';
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url('./assets/fonts/pixelify-600.woff2') format('woff2');
+      }
+
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #05070d;
+        color: #c4fffa;
+        font-family: 'Silkscreen', monospace;
+        -webkit-font-smoothing: none;
+        font-smooth: never;
+        touch-action: none;
+      }
+      #game-root {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(ellipse at 50% 40%, #0d1a2b 0%, #070c15 55%, #04060b 100%);
+      }
+      #game-root canvas {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        display: block;
+        box-shadow: 0 0 0 2px #0b1420, 0 0 60px rgba(79, 180, 198, 0.12);
+      }
+      #boot-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: radial-gradient(ellipse at 50% 45%, #0c1626 0%, #05080f 70%);
+        transition: opacity 320ms steps(4);
+      }
+      #boot-screen.hidden { opacity: 0; pointer-events: none; }
+      .boot-logo {
+        font-size: clamp(22px, 4.6vw, 44px);
+        letter-spacing: 4px;
+        color: #c4fffa;
+        text-shadow: 0 0 12px rgba(127, 227, 224, 0.55), 3px 3px 0 #0a1a22;
+      }
+      .boot-logo span { color: #f2c069; text-shadow: 0 0 12px rgba(242, 192, 105, 0.5), 3px 3px 0 #2a1a08; }
+      .boot-sub {
+        font-family: 'Pixelify Sans', monospace;
+        font-size: clamp(11px, 1.6vw, 15px);
+        letter-spacing: 3px;
+        color: #4fb4c6;
+        opacity: 0.8;
+      }
+      .boot-bar {
+        width: min(280px, 60vw);
+        height: 8px;
+        border: 2px solid #24405c;
+        padding: 1px;
+        background: #070d16;
+      }
+      .boot-bar i {
+        display: block;
+        height: 100%;
+        width: 20%;
+        background: repeating-linear-gradient(90deg, #4fb4c6 0 4px, #2f7f96 4px 6px);
+        animation: bootload 1.4s steps(9) infinite;
+      }
+      .boot-status {
+        font-family: 'Pixelify Sans', monospace;
+        font-size: 12px;
+        color: #5d7d8f;
+        letter-spacing: 1px;
+        height: 14px;
+      }
+      @keyframes bootload {
+        0% { width: 4%; }
+        60% { width: 74%; }
+        100% { width: 96%; }
+      }
+      .noscript {
+        color: #ef7b78;
+        font-family: monospace;
+        padding: 24px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-root">
+      <div id="boot-screen">
+        <div class="boot-logo">SIGNAL <span>07</span></div>
+        <div class="boot-sub">THE LUMEN MYSTERY</div>
+        <div class="boot-bar"><i></i></div>
+        <div class="boot-status" id="boot-status">ESTABLISHING UPLINK…</div>
+      </div>
+    </div>
+    <noscript><div class="noscript">SIGNAL 07 requires JavaScript. Enable it to begin the investigation.</div></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
