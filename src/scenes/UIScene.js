@@ -415,9 +415,9 @@ export class UIScene extends Phaser.Scene {
     const dim = this.add.rectangle(0, 0, 512, 288, 0x02040a, 0.86).setOrigin(0);
     dim.setInteractive();
     root.add(dim);
-    const g = panel(this, 48, 18, 416, 252, { depth: 111, accent: 0xf2c069 });
+    const g = panel(this, 48, 10, 416, 268, { depth: 111, accent: 0xf2c069 });
     root.add(g);
-    const header = this.add.text(256, 30, 'SIGNAL RECOVERED', {
+    const header = this.add.text(256, 22, 'SIGNAL RECOVERED', {
       fontFamily: FONT_UI,
       fontSize: '7px',
       color: '#4fb4c6',
@@ -427,18 +427,18 @@ export class UIScene extends Phaser.Scene {
 
     const iconBg = this.add.graphics();
     iconBg.fillStyle(0x0a1a26, 1);
-    iconBg.fillCircle(256, 70, 22);
+    iconBg.fillCircle(256, 62, 22);
     iconBg.lineStyle(1, 0xf2c069, 0.8);
-    iconBg.strokeCircle(256, 70, 22);
+    iconBg.strokeCircle(256, 62, 22);
     iconBg.lineStyle(1, 0x4fb4c6, 0.3);
-    iconBg.strokeCircle(256, 70, 27);
+    iconBg.strokeCircle(256, 62, 27);
     root.add(iconBg);
-    const icon = this.add.image(256, 70, ev.icon || 'icon_signal').setScale(2);
+    const icon = this.add.image(256, 62, ev.icon || 'icon_signal').setScale(2);
     root.add(icon);
     const pulses = this.add.graphics();
     pulses.lineStyle(1, 0x7fe3e0, 0.5);
     pulses.strokeCircle(0, 0, 30);
-    pulses.setPosition(256, 70);
+    pulses.setPosition(256, 62);
     root.add(pulses);
     this.tweens.add({
       targets: pulses,
@@ -449,7 +449,7 @@ export class UIScene extends Phaser.Scene {
       ease: 'Sine.easeOut',
     });
 
-    const title = this.add.text(256, 100, ev.title, {
+    const title = this.add.text(256, 90, ev.title, {
       fontFamily: FONT_UI,
       fontSize: '14px',
       color: '#f2c069',
@@ -458,14 +458,14 @@ export class UIScene extends Phaser.Scene {
     });
     title.setOrigin(0.5);
     root.add(title);
-    const meta = this.add.text(256, 118, ev.meta, {
+    const meta = this.add.text(256, 108, ev.meta, {
       fontFamily: FONT_UI,
       fontSize: '6px',
       color: '#7fe3e0',
     });
     meta.setOrigin(0.5);
     root.add(meta);
-    const summary = this.add.text(256, 131, ev.summary || '', {
+    const summary = this.add.text(256, 120, ev.summary || '', {
       fontFamily: FONT_BODY,
       fontSize: '10px',
       color: '#c8d4e0',
@@ -474,15 +474,15 @@ export class UIScene extends Phaser.Scene {
     });
     summary.setOrigin(0.5, 0);
     root.add(summary);
-    const body = this.add.text(66, 158, ev.body || '', {
+    const body = this.add.text(66, 150, ev.body || '', {
       fontFamily: FONT_BODY,
-      fontSize: '9px',
+      fontSize: '8px',
       color: '#9fb3c4',
       lineSpacing: 2,
-      wordWrap: { width: 380, useAdvancedWrap: true },
+      wordWrap: { width: 376, useAdvancedWrap: true },
     });
     root.add(body);
-    const foot = this.add.text(256, 252, 'E  CONTINUE', {
+    const foot = this.add.text(256, 260, 'E  CONTINUE', {
       fontFamily: FONT_UI,
       fontSize: '7px',
       color: '#f2c069',
@@ -520,37 +520,37 @@ export class UIScene extends Phaser.Scene {
     const dim = this.add.rectangle(0, 0, 512, 288, 0x02040a, 0.8).setOrigin(0);
     dim.setInteractive();
     root.add(dim);
-    root.add(panel(this, 66, 42, 380, 204, { depth: 101, accent: 0xf2c069 }));
-    const tag = this.add.text(80, 52, isNew ? 'NEW RECORD' : 'ARCHIVE RECORD', {
+    root.add(panel(this, 66, 34, 380, 218, { depth: 101, accent: 0xf2c069 }));
+    const tag = this.add.text(80, 44, isNew ? 'NEW RECORD' : 'ARCHIVE RECORD', {
       fontFamily: FONT_UI,
       fontSize: '6px',
       color: isNew ? '#f2c069' : '#4fb4c6',
     });
     root.add(tag);
-    const title = this.add.text(80, 64, log.title, {
+    const title = this.add.text(80, 56, log.title, {
       fontFamily: FONT_UI,
       fontSize: '11px',
       color: '#c4fffa',
       wordWrap: { width: 340 },
     });
     root.add(title);
-    const meta = this.add.text(80, 84, log.meta, {
+    const meta = this.add.text(80, 76, log.meta, {
       fontFamily: FONT_UI,
       fontSize: '6px',
       color: '#7fe3e0',
     });
     root.add(meta);
-    const line = this.add.rectangle(80, 98, 344, 1, 0x2d4964, 1).setOrigin(0);
+    const line = this.add.rectangle(80, 90, 344, 1, 0x2d4964, 1).setOrigin(0);
     root.add(line);
-    const body = this.add.text(80, 106, log.body, {
+    const body = this.add.text(80, 98, log.body, {
       fontFamily: FONT_BODY,
-      fontSize: '10px',
+      fontSize: '9px',
       color: '#c8d4e0',
-      lineSpacing: 3,
-      wordWrap: { width: 344, useAdvancedWrap: true },
+      lineSpacing: 2,
+      wordWrap: { width: 348, useAdvancedWrap: true },
     });
     root.add(body);
-    const foot = this.add.text(432, 228, 'E  CLOSE', {
+    const foot = this.add.text(432, 238, 'E  CLOSE', {
       fontFamily: FONT_UI,
       fontSize: '6px',
       color: '#f2c069',

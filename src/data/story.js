@@ -67,6 +67,7 @@ export const EVIDENCE = {
     meta: 'ARCHIVE · VOSS SEQUENCE · RECONSTRUCTED',
     icon: 'icon_warn',
     tone: 'amber',
+    summary: 'A deliberate shutdown. Every station answered at once, and the answer was too loud.',
     body:
       'Year 13. Every station in the Lumen Network received the phrase at once and answered at once.\n\nThe Network could not separate listening from speaking. The reply was enormous. The Silence was a manual relay shutdown — a decision, not a failure.\n\nDr. Voss stayed behind to keep the archive honest and sealed the core. The Lumen has been waiting in the dark since, repeating the only sentence it knows.',
   },
